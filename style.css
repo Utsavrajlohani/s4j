@@ -1,0 +1,527 @@
+:root {
+    /* Default is now Dark Mode */
+    --bg-color: #2d1b2e;
+    --box-color: #880e4f;
+    --ribbon-color: #ff4081;
+    --text-color: #fce4ec;
+    --card-bg: #4a148c;
+}
+
+body {
+    margin: 0;
+    padding: 20px 0;
+    /* Added padding */
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* keep center but allow scroll if needed */
+    min-height: 100vh;
+    overflow-y: auto;
+    /* Changed from hidden to auto */
+    overflow-x: hidden;
+    /* Keep horizontal hidden */
+}
+
+body.light-mode {
+    --bg-color: #fce4ec;
+    --box-color: #f48fb1;
+    --ribbon-color: #ad1457;
+    --text-color: #880e4f;
+    --card-bg: #fff0f5;
+}
+
+/* Specific overrides for light mode elements that need it */
+body.light-mode .title {
+    color: #880e4f;
+    text-shadow: none;
+}
+
+body.light-mode .treat {
+    background: #fff;
+    color: #880e4f;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .box-lid {
+    background-color: #f06292;
+}
+
+body.light-mode .message-card p {
+    color: #555;
+}
+
+body.light-mode .modal-content {
+    background: white;
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-color);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    /* Increased margin */
+    transition: opacity 0.5s;
+    text-shadow: 0 0 10px #ff4081;
+    /* Default glow */
+}
+
+/* Box Styles */
+.box-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 8vh auto 0;
+    /* Reduced from 15vh to 8vh */
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+/* ... existing styles ... */
+
+.open-when-section {
+    margin-top: 2rem;
+    /* Reduced from 3rem */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s, transform 1s, margin-top 0.5s;
+}
+
+/* Interactive Treats */
+.floating-item {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: auto;
+    /* Changed so clicks work */
+    animation: floatUp 3s ease-out forwards;
+    z-index: 100;
+    /* Ensure on top for clicking */
+    cursor: pointer;
+}
+
+.box-container:hover {
+    animation: shake 0.5s infinite;
+}
+
+.box-body {
+    width: 100%;
+    height: 100%;
+    background-color: var(--box-color);
+    border-radius: 0 0 10px 10px;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.box-lid {
+    width: 220px;
+    height: 60px;
+    background-color: #ad1457;
+    /* Dark mode default */
+    position: absolute;
+    top: -60px;
+    left: -10px;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    transition: transform 0.8s ease-in-out, top 0.8s ease-in-out;
+    transform-origin: top left;
+}
+
+.box-ribbon {
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    background-color: var(--ribbon-color);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.box-lid .box-bow {
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    background-color: var(--ribbon-color);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.box-lid::before,
+.box-lid::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 10px solid var(--ribbon-color);
+    border-radius: 50%;
+    top: -50px;
+    left: 50%;
+    z-index: 3;
+}
+
+.box-lid::before {
+    transform: translateX(-100%) rotate(45deg);
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+}
+
+.box-lid::after {
+    transform: translateX(0) rotate(-45deg);
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+}
+
+/* Open State */
+.box-container.open .box-lid {
+    transform: rotateX(120deg) translateY(-100px);
+    opacity: 0;
+}
+
+.box-container.open .title {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Surprise Content */
+/* Surprise Content - Phone Friendly Popup */
+.surprise-content {
+    position: fixed;
+    /* Fixed to viewport */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 320px;
+    max-width: 90vw;
+    /* 90% of screen width on mobile */
+    max-height: 85vh;
+    /* Never taller than 85% of screen */
+    overflow-y: auto;
+    /* Scroll inside if content is too long */
+    background-color: var(--card-bg);
+    padding: 2rem;
+    /* Comfortable padding */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    /* Strong shadow */
+    text-align: center;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    /* On top of everything */
+    border: 2px solid #fff;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: thin;
+    scrollbar-color: var(--ribbon-color) transparent;
+}
+
+.box-container.open .surprise-content {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.message-card h2 {
+    color: var(--ribbon-color);
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Dark Mode Variables - Removed. Now Default in Root */
+
+/* Specific styling for treat default (dark) */
+.treat {
+    background: #4a148c;
+    /* Dark mode default */
+    color: #fff;
+    box-shadow: 0 0 5px rgba(255, 64, 129, 0.5);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.message-card p {
+    color: #f3e5f5;
+    /* Dark mode default */
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.treats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.love-note {
+    font-weight: 600;
+    color: var(--ribbon-color) !important;
+}
+
+/* Floating Items */
+/* Floating Items - duplicate fix in next step */
+
+@keyframes shake {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-500px) scale(1.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: 2px solid var(--text-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hint Button */
+.hint-btn {
+    margin-top: 1rem;
+    padding: 10px 20px;
+    background-color: var(--ribbon-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.hint-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Open When Section */
+.open-when-section {
+    margin-top: 3rem;
+    /* Reverted to standard spacing ("pehle wala shi tha") */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s, transform 1s, margin-top 0.5s;
+}
+
+.box-container.open~.open-when-section {
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 3rem;
+    /* Standard margin, no giant push needed */
+}
+
+.open-when-section h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--text-color);
+    margin-bottom: 15rem;
+}
+
+.envelopes-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.envelope {
+    width: 120px;
+    height: 80px;
+    background-color: #fff;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    border-radius: 5px;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 45px solid #eee;
+    bottom: 0;
+    left: 0;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 45px solid #ddd;
+    transform-origin: top;
+    transition: transform 0.5s;
+    z-index: 2;
+}
+
+.envelope:hover .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Interactive Treats */
+.floating-item {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: auto;
+    /* Enable clicks */
+    animation: floatUp 3s ease-out forwards;
+    z-index: 200;
+    /* High z-index to be clickable */
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.floating-item:active {
+    transform: scale(1.5);
+}
+
+.floating-item:active {
+    transform: scale(1.5) !important;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    /* Dark mode default */
+    color: #fff;
+    /* ... rest of modal styles */
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 90%;
+    width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #888;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 400px) {
+    .container {
+        padding-top: 50px;
+        /* Push down content on mobile */
+    }
+
+    .box-container {
+        margin-top: 2rem;
+        /* Reduce large top margin on mobile */
+    }
+
+    /* .box-container.open .surprise-content removed as fixed positioning handles it globally now */
+
+    .envelopes-grid {
+        gap: 2rem 1rem;
+    }
+
+    .envelope {
+        width: 100px;
+        height: 70px;
+    }
+
+    .envelope::after {
+        border-left: 50px solid transparent;
+        border-right: 50px solid transparent;
+        border-bottom: 40px solid #eee;
+    }
+
+    .envelope-flap {
+        border-left: 50px solid transparent;
+        border-right: 50px solid transparent;
+        border-top: 40px solid #ddd;
+    }
+}

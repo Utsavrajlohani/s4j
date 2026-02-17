@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise For You 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-piano-reflections-22.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="popSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-positive-interface-beep-221.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Night Mode">☀️</button>
+
+    <div class="container">
+        <h1 class="title">Oye Meri Jigri! Dabba Khol ✨</h1>
+
+        <div class="box-container" id="giftBox">
+            <div class="box-lid">
+                <div class="box-bow"></div>
+            </div>
+            <div class="box-body">
+                <div class="box-ribbon"></div>
+            </div>
+
+            <div class="surprise-content" id="surpriseContent">
+                <div class="message-card">
+                    <h2>Virtual Jaadu Ki Jhappi! 🤗</h2>
+                    <p>Pata hai mood swing ho raha hai, par tu tension na le. Tera Jigri Yaar (Bestie) hai na! (Bas
+                        dimaag mat khaana 😜)</p>
+                    <p>Yeh le tere liye kuch treats:</p>
+                    <div class="treats">
+                        <span class="treat">Teri Fav Chocolate 🍫</span>
+                        <span class="treat">Thandi Ice Cream 🍦</span>
+                        <span class="treat">Garam Pizza 🍕</span>
+                        <span class="treat">Sukoon (Massage) 💆‍♀️</span>
+                    </div>
+                    <p class="love-note">Chill maar meri jaan, You are close to my heart! ❤️</p>
+                    <button id="sendHintBtn" class="hint-btn">Mujhe yeh sach mein chahiye! 🥺</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="floating-items-container"></div>
+
+        <div class="open-when-section">
+            <h2>Open When... 💌</h2>
+            <div class="envelopes-grid">
+                <div class="envelope" data-type="cramps">
+                    <div class="envelope-flap"></div>
+                    <span class="envelope-label">Jab Cramps Ho 😣</span>
+                </div>
+                <div class="envelope" data-type="sad">
+                    <div class="envelope-flap"></div>
+                    <span class="envelope-label">Jab Mood Kharab Ho 😢</span>
+                </div>
+                <div class="envelope" data-type="angry">
+                    <div class="envelope-flap"></div>
+                    <span class="envelope-label">Jab Gussa Aaye 😡</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content" id="modalContent">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
